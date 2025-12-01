@@ -1,0 +1,171 @@
+{
+  "info": {
+    "name": "Kanboard JWT Auth API",
+    "description": "JWT Authentication endpoints for Kanboard",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Login (Get Tokens)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"jwt.login\",\n  \"params\": {\n    \"username\": \"admin\",\n    \"password\": \"admin\"\n  },\n  \"id\": 1\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/jsonrpc.php",
+          "host": ["{{baseUrl}}"],
+          "path": ["jsonrpc.php"]
+        },
+        "description": "Authenticate with username and password to receive access and refresh tokens"
+      }
+    },
+    {
+      "name": "2. Get All Projects (with JWT)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}",
+            "description": "JWT access token from login"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"getAllProjects\",\n  \"id\": 1\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/jsonrpc.php",
+          "host": ["{{baseUrl}}"],
+          "path": ["jsonrpc.php"]
+        },
+        "description": "Example API call using JWT access token"
+      }
+    },
+    {
+      "name": "3. Refresh Access Token",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"jwt.refresh\",\n  \"params\": {\n    \"refreshToken\": \"{{refreshToken}}\"\n  },\n  \"id\": 1\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/jsonrpc.php",
+          "host": ["{{baseUrl}}"],
+          "path": ["jsonrpc.php"]
+        },
+        "description": "Get a new access token using refresh token"
+      }
+    },
+    {
+      "name": "4. Validate Token",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"jwt.validate\",\n  \"id\": 1\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/jsonrpc.php",
+          "host": ["{{baseUrl}}"],
+          "path": ["jsonrpc.php"]
+        },
+        "description": "Validate current access token and get user info"
+      }
+    },
+    {
+      "name": "5. Logout (Revoke Token)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"jwt.logout\",\n  \"params\": {\n    \"refreshToken\": \"{{refreshToken}}\"\n  },\n  \"id\": 1\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/jsonrpc.php",
+          "host": ["{{baseUrl}}"],
+          "path": ["jsonrpc.php"]
+        },
+        "description": "Revoke refresh token and logout"
+      }
+    },
+    {
+      "name": "6. Create Task (with JWT)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{accessToken}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"jsonrpc\": \"2.0\",\n  \"method\": \"createTask\",\n  \"params\": {\n    \"title\": \"New Task via JWT\",\n    \"project_id\": 1\n  },\n  \"id\": 1\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/jsonrpc.php",
+          "host": ["{{baseUrl}}"],
+          "path": ["jsonrpc.php"]
+        },
+        "description": "Example of creating a task with JWT authentication"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost",
+      "type": "string"
+    },
+    {
+      "key": "accessToken",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "refreshToken",
+      "value": "",
+      "type": "string"
+    }
+  ]
+}
